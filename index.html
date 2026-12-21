@@ -794,6 +794,12 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('focusout',e=>{const id=e.target.id;if(rules[id]&&e.target.value)check(id)});
 for(const ev of ['input','change'])document.addEventListener(ev,e=>{const id=e.target.id;if(rules[id]&&e.target.closest('.f').classList.contains('bad'))check(id)});
+/* every order is also sent to the Google Sheet (tab "Commandes") */
+function sendOrder(o){
+ if(typeof SHEET_URL==='undefined'||!SHEET_URL)return;
+ const items=o.lines.map(l=>{const p=byId(l.id);return `${p.name} (${p.cname}) – taille ${l.s} ×${l.q}`}).join(' | ');
+ try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({type:'order',no:o.no,name:o.name,phone:o.phone,address:o.address,city:o.city,items,subtotal:o.subtotal,shipping:o.shipping,total:o.total,payment:o.payment})}).catch(()=>{})}catch(e){}
+}
 function placeOrder(lines,c){
  const s=lines.reduce((t,l)=>t+byId(l.id).price*l.q,0),d=new Date();
  const phone=c.phone.replace(/[\s.-]/g,'').replace(/^\+?216/,'');
@@ -802,6 +808,7 @@ function placeOrder(lines,c){
   address:c.address.trim(),city:c.city,zip:(c.zip||'').trim(),note:(c.note||'').trim(),
   lines:lines.map(l=>({...l})),subtotal:s,shipping:shipping(s),total:s+shipping(s),payment:'Paiement à la livraison'};
  store.set('bh-last-order',lastOrder);
+ sendOrder(lastOrder);
  const orders=store.get('bh-orders',[]);orders.push(lastOrder);store.set('bh-orders',orders);
  location.hash='done';
 }
