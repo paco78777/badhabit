@@ -798,15 +798,31 @@ for(const ev of ['input','change'])document.addEventListener(ev,e=>{const id=e.t
 function sendOrder(o){
  if(typeof SHEET_URL==='undefined'||!SHEET_URL)return;
  const items=o.lines.map(l=>{const p=byId(l.id);return `${p.name} (${p.cname}) – taille ${l.s} ×${l.q}`}).join(' | ');
- const show=t=>{const el=$('oNo');if(el&&lastOrder===o)el.textContent=t};
- try{fetch(SHEET_URL,{method:'POST',body:new URLSearchParams({type:'order',name:o.name,phone:o.phone,address:o.address,city:o.city,items,subtotal:o.subtotal,shipping:o.shipping,total:o.total,payment:o.payment})})
-  .then(r=>r.json()).then(j=>{if(j&&j.no){o.no='n° '+j.no;store.set('bh-last-order',o);show(o.no)}else show('enregistrée')})
-  .catch(()=>show('enregistrée'))}catch(e){}
+ const job={id:o.id,tries:0,data:{type:'order',id:o.id,name:o.name,phone:o.phone,address:o.address,city:o.city,items,subtotal:o.subtotal,shipping:o.shipping,total:o.total,payment:o.payment}};
+ const q=store.get('bh-pending',[]);q.push(job);store.set('bh-pending',q);   // kept until the sheet confirms, so nothing is lost
+ pushOrder(job);
 }
+function pushOrder(job){
+ const show=t=>{const el=$('oNo');if(el&&lastOrder&&lastOrder.id===job.id)el.textContent=t};
+ const drop=()=>store.set('bh-pending',store.get('bh-pending',[]).filter(x=>x.id!==job.id));
+ job.tries++;
+ fetch(SHEET_URL,{method:'POST',body:new URLSearchParams(job.data)})
+  .then(r=>r.json()).then(j=>{
+   if(!j||!j.ok)throw 0;
+   drop();
+   if(j.no&&lastOrder&&lastOrder.id===job.id){lastOrder.no='n° '+j.no;store.set('bh-last-order',lastOrder);show(lastOrder.no)}
+  })
+  .catch(()=>{
+   if(job.tries<4)setTimeout(()=>pushOrder(job),job.tries*2500);   // try again (the sheet ignores duplicates)
+   else{show('enregistrée');const q=store.get('bh-pending',[]).map(x=>x.id===job.id?{...x,tries:job.tries}:x);store.set('bh-pending',q)}
+  });
+}
+// orders that could not be sent last time are sent again on the next visit
+{const old=store.get('bh-pending',[]).filter(x=>x.tries<12);if(old.length)setTimeout(()=>{if(SHEET_URL)old.forEach(x=>pushOrder(x))},1500)}
 function placeOrder(lines,c){
  const s=lines.reduce((t,l)=>t+byId(l.id).price*l.q,0),d=new Date();
  const phone=c.phone.replace(/[\s.-]/g,'').replace(/^\+?216/,'');
- lastOrder={no:'',
+ lastOrder={no:'',id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),
   at:d.toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}),name:c.name.trim(),phone:'+216 '+phone.replace(/(\d{2})(\d{3})(\d{3})/,'$1 $2 $3'),
   address:c.address.trim(),city:c.city,zip:(c.zip||'').trim(),note:(c.note||'').trim(),
   lines:lines.map(l=>({...l})),subtotal:s,shipping:shipping(s),total:s+shipping(s),payment:'Paiement à la livraison'};
@@ -978,6 +994,34 @@ const SHEET_URL='https://script.google.com/macros/s/AKfycbzMs93Ufg5hPFE30xshTH-Q
   post(em);
   $('gmail').textContent=em;g.classList.add('sent');tick();
  });
+})();
+
+/* ---------- STATISTIQUES : visites, pages vues, personnes en ligne (vers le Google Sheet) ---------- */
+(function(){
+ if(!SHEET_URL||location.protocol==='file:'&&!window.BH_TEST)return;
+ try{if(/[?&]moi=1\b/.test(location.search))localStorage.setItem('bh-owner','1');
+     if(/[?&]moi=0\b/.test(location.search))localStorage.removeItem('bh-owner');
+     if(localStorage.getItem('bh-owner')==='1')return}catch(e){}   // vos propres visites ne comptent pas
+ const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ let vid=store.get('bh-vid',''),fresh=false;
+ if(!vid){vid=rid();store.set('bh-vid',vid);fresh=true}
+ const ua=navigator.userAgent,device=/iPad|Tablet/i.test(ua)?'tablette':/Mobi|Android|iPhone/i.test(ua)?'mobile':'ordinateur';
+ const qs=new URLSearchParams(location.search);
+ let ref=qs.get('utm_source')||'';
+ if(!ref&&document.referrer){try{const h=new URL(document.referrer).hostname;if(h!==location.hostname)ref=h}catch(e){}}
+ const send=d=>{const b=new URLSearchParams(d);try{if(navigator.sendBeacon&&navigator.sendBeacon(SHEET_URL,b))return}catch(e){}
+  try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,body:b}).catch(()=>{})}catch(e){}};
+ const page=()=>(location.hash||'#home').slice(1)||'home';
+ const session=()=>{const now=Date.now(),s=store.get('bh-sess',null);
+  if(s&&now-s.t<30*60e3){s.t=now;store.set('bh-sess',s);return[s.id,0]}
+  const id=rid();store.set('bh-sess',{id,t:now});return[id,1]};
+ let last='';
+ const hit=()=>{const p=page();if(p===last||p==='apercu')return;last=p;const[sid,isNew]=session();
+  send({type:'hit',vid,sid,ns:isNew,nv:fresh?1:0,page:p,ref:isNew?ref:'',device});fresh=false};
+ const ping=()=>{if(document.visibilityState==='visible'){session();send({type:'ping',vid,page:page()})}};
+ hit();addEventListener('hashchange',hit);
+ setInterval(ping,30e3);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')ping()});
 })();
 
 }
