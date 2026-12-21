@@ -280,7 +280,7 @@ table.t td+td,table.t th+th{text-align:right}
     </div>
     </div>
 
-    <p class="foot">Mis à jour toutes les 15 secondes quand l’app est ouverte.</p>
+    <p class="foot">Personnes en ligne vérifiées en continu (toutes les 1,5 seconde), le reste toutes les 30 secondes, quand l’app est ouverte.</p>
   </div>
 </div>
 
@@ -302,7 +302,8 @@ table.t td+td,table.t th+th{text-align:right}
 <script>
 /* ======================  RÉGLAGE  ====================== */
 const API='https://script.google.com/macros/s/AKfycbzMs93Ufg5hPFE30xshTH-Qra_N3uMtxit-5tqktzQvck81DyPsGUwNoCSnxbZIb9kOTg/exec';
-const EVERY=15000;   // actualisation (ms)
+const EVERY=30000;   // statistiques complètes (ms)
+const LIVE=1500;     // personnes en ligne + nouvelle commande (ms)
 
 /* noms lisibles des pages / produits */
 const NAMES={'home':'Accueil','checkout':'Panier','done':'Merci (commande passée)','gate':'Compte à rebours',
@@ -324,7 +325,7 @@ const ago=iso=>{const s=(Date.now()-new Date(iso))/1000;if(s<60)return'à l’in
 
 let KEY=ls.get('bh-dash-key','');
 let per=ls.get('bh-dash-per',1);
-let data=null,lastSeen=ls.get('bh-dash-last',0),openNo=null,timer=0,busy=false,showTable=false;
+let liveTimer=0,data=null,lastSeen=ls.get('bh-dash-last',0),openNo=null,timer=0,busy=false,showTable=false;
 
 /* ======================  SON DE CAISSE  ====================== */
 let actx=null,buf=null,unlocked=false;
@@ -386,6 +387,7 @@ function startApp(j){
  $('soundBanner').hidden=unlocked||!soundOn;
  setTabs();if(j)render(j);else load();
  clearInterval(timer);timer=setInterval(()=>{if(document.visibilityState==='visible')load()},EVERY);
+ clearInterval(liveTimer);liveTimer=setInterval(quick,LIVE);
  loadSound();
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&KEY)load()});
@@ -400,12 +402,7 @@ const VS={1:'vs hier à la même heure',2:'vs les 2 jours d’avant',7:'vs les 7
 /* ======================  AFFICHAGE  ====================== */
 function render(j){
  const first=!data;data=j;stamp();
- /* --- en ligne --- */
- const n=j.enLigne.total;$('liveN').textContent=n;
- $('liveWord').textContent=n===0?'personne':n===1?'personne':'personnes';
- $('liveDot').className='dot'+(n?'':' idle');
- const lp=$('livePages');lp.textContent='';
- j.enLigne.pages.slice(0,6).forEach(([p,c])=>{const s=el('span');s.append(el('b',null,c),document.createTextNode(pageName(p)));lp.append(s)});
+ renderLive(j.enLigne);
 
  /* --- chiffres --- */
  const t=j.total,a=j.avant,tl=$('tiles');tl.textContent='';
@@ -440,6 +437,23 @@ function render(j){
  rank('rDev',j.appareils.map(([k,v])=>[DEV[k]||k,v]),'visites','Aucune visite sur cette période.');
 }
 
+function renderLive(L){
+ const n=L.total,ln=$('liveN');
+ if(ln.textContent!==String(n)){ln.textContent=n;ln.animate&&ln.animate([{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:350,easing:'ease-out'})}
+ $('liveWord').textContent=n>1?'personnes':'personne';
+ $('liveDot').className='dot'+(n?'':' idle');
+ const lp=$('livePages');lp.textContent='';
+ L.pages.slice(0,6).forEach(([p,c])=>{const s=el('span');s.append(el('b',null,c),document.createTextNode(pageName(p)));lp.append(s)});
+}
+/* vérification rapide : personnes en ligne + nouvelle commande */
+let inFlight=0,sent=0,shown=0;
+async function quick(){
+ if(inFlight>=2||!KEY||document.visibilityState!=='visible')return;   // jusqu'à 2 demandes en parallèle : une réponse toutes les ~1,5 s
+ const me=++sent;inFlight++;
+ try{const j=await api({action:'live'});
+  if(j.ok&&me>shown){shown=me;renderLive(j.enLigne);if(data)data.enLigne=j.enLigne;stamp();if(j.dernierNo>lastSeen&&lastSeen>0&&!busy)load()}}catch(e){}
+ finally{inFlight--}
+}
 function rank(id,rows,unit,emptyMsg){
  const ul=$(id);ul.textContent='';
  if(!rows.length){ul.append(el('li','empty',emptyMsg));return}
@@ -541,7 +555,7 @@ $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').hidd
 $('optSound').addEventListener('click',()=>{soundOn=!soundOn;ls.set('bh-dash-sound',soundOn);$('swSound').setAttribute('aria-checked',String(soundOn));if(soundOn){unlock();ring(true)}$('soundBanner').hidden=unlocked||!soundOn});
 $('optTestSound').addEventListener('click',()=>{unlock();ring(true)});
 $('optTestPush').addEventListener('click',async()=>{$('pushRes').textContent='…';try{const r=await api({action:'test'});$('pushRes').textContent=r.ok?'Envoyée ✓':'Erreur'}catch(e){$('pushRes').textContent='Erreur'}});
-$('optOut').addEventListener('click',()=>{ls.set('bh-dash-key','');KEY='';clearInterval(timer);$('sheet').hidden=true;data=null;showLogin()});
+$('optOut').addEventListener('click',()=>{ls.set('bh-dash-key','');KEY='';clearInterval(timer);clearInterval(liveTimer);$('sheet').hidden=true;data=null;showLogin()});
 
 /* ======================  DÉMARRAGE  ====================== */
 if(KEY)startApp();else showLogin();

@@ -1020,8 +1020,9 @@ const SHEET_URL='https://script.google.com/macros/s/AKfycbzMs93Ufg5hPFE30xshTH-Q
   send({type:'hit',vid,sid,ns:isNew,nv:fresh?1:0,page:p,ref:isNew?ref:'',device});fresh=false};
  const ping=()=>{if(document.visibilityState==='visible'){session();send({type:'ping',vid,page:page()})}};
  hit();addEventListener('hashchange',hit);
- setInterval(ping,30e3);
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')ping()});
+ setInterval(ping,20e3);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')ping();else send({type:'bye',vid})});
+ addEventListener('pagehide',()=>send({type:'bye',vid}));
 })();
 
 }
