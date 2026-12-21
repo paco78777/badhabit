@@ -798,12 +798,15 @@ for(const ev of ['input','change'])document.addEventListener(ev,e=>{const id=e.t
 function sendOrder(o){
  if(typeof SHEET_URL==='undefined'||!SHEET_URL)return;
  const items=o.lines.map(l=>{const p=byId(l.id);return `${p.name} (${p.cname}) – taille ${l.s} ×${l.q}`}).join(' | ');
- try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({type:'order',no:o.no,name:o.name,phone:o.phone,address:o.address,city:o.city,items,subtotal:o.subtotal,shipping:o.shipping,total:o.total,payment:o.payment})}).catch(()=>{})}catch(e){}
+ const show=t=>{const el=$('oNo');if(el&&lastOrder===o)el.textContent=t};
+ try{fetch(SHEET_URL,{method:'POST',body:new URLSearchParams({type:'order',name:o.name,phone:o.phone,address:o.address,city:o.city,items,subtotal:o.subtotal,shipping:o.shipping,total:o.total,payment:o.payment})})
+  .then(r=>r.json()).then(j=>{if(j&&j.no){o.no='n° '+j.no;store.set('bh-last-order',o);show(o.no)}else show('enregistrée')})
+  .catch(()=>show('enregistrée'))}catch(e){}
 }
 function placeOrder(lines,c){
  const s=lines.reduce((t,l)=>t+byId(l.id).price*l.q,0),d=new Date();
  const phone=c.phone.replace(/[\s.-]/g,'').replace(/^\+?216/,'');
- lastOrder={no:'BH-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000),
+ lastOrder={no:'',
   at:d.toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}),name:c.name.trim(),phone:'+216 '+phone.replace(/(\d{2})(\d{3})(\d{3})/,'$1 $2 $3'),
   address:c.address.trim(),city:c.city,zip:(c.zip||'').trim(),note:(c.note||'').trim(),
   lines:lines.map(l=>({...l})),subtotal:s,shipping:shipping(s),total:s+shipping(s),payment:'Paiement à la livraison'};
@@ -826,7 +829,7 @@ $('form').addEventListener('submit',e=>{
 function drawDone(){
  const o=lastOrder;
  if(!o){$('doneBox').innerHTML=`<span class="script">Bonjour</span><h1>Aucune commande pour le moment</h1><p>Une fois votre commande passée, sa confirmation s’affichera ici.</p><a class="sq blk" href="#home">Voir les produits</a>`;return}
- $('doneBox').innerHTML=`<svg class="okc" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38"/><path d="M27 41l9 9 18-19"/></svg><span class="script mer">Merci</span><h1>Commande bien reçue, ${esc(o.name.split(' ')[0])}</h1><p>Nous vous appellerons au ${esc(o.phone)} pour confirmer, puis nous livrerons au ${esc(o.address)}, ${esc(o.city)}. Vous paierez ${money(o.total)} en espèces à la réception.</p><div class="box"><div class="no"><span>Commande <b>${esc(o.no)}</b></span><span>${esc(o.at)}</span></div><div class="lines">${summaryHTML(o.lines.filter(l=>byId(l.id)))}</div><div class="tot">${totHTML(o.subtotal)}</div></div><a class="sq blk" href="#home">Continuer mes achats</a>`;
+ $('doneBox').innerHTML=`<svg class="okc" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38"/><path d="M27 41l9 9 18-19"/></svg><span class="script mer">Merci</span><h1>Commande bien reçue, ${esc(o.name.split(' ')[0])}</h1><p>Nous vous appellerons au ${esc(o.phone)} pour confirmer, puis nous livrerons au ${esc(o.address)}, ${esc(o.city)}. Vous paierez ${money(o.total)} en espèces à la réception.</p><div class="box"><div class="no"><span>Commande <b id="oNo">${esc(o.no||'n° …')}</b></span><span>${esc(o.at)}</span></div><div class="lines">${summaryHTML(o.lines.filter(l=>byId(l.id)))}</div><div class="tot">${totHTML(o.subtotal)}</div></div><a class="sq blk" href="#home">Continuer mes achats</a>`;
 }
 
 /* ---------- routing ---------- */
