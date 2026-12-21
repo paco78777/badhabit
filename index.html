@@ -950,6 +950,8 @@ const SHEET_URL='https://script.google.com/macros/s/AKfycbzMs93Ufg5hPFE30xshTH-Q
  if(!document.documentElement.classList.contains('gated'))return;
  const saved=store.get('bh-email','');
  if(saved){$('gmail').textContent=saved;g.classList.add('sent')}
+ const post=em=>{if(SHEET_URL){try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({email:em,source:location.hostname||'local'})}).then(()=>store.set('bh-sent',em)).catch(()=>{})}catch(err){}}};
+ if(saved&&store.get('bh-sent','')!==saved)post(saved);   // an e-mail typed before the sheet was connected is sent now
  function tick(){
   let ms=LAUNCH.getTime()-Date.now();
   if(ms<=0){clearInterval(iv);g.classList.add('off');setTimeout(()=>document.documentElement.classList.remove('gated'),650);return}
@@ -963,7 +965,7 @@ const SHEET_URL='https://script.google.com/macros/s/AKfycbzMs93Ufg5hPFE30xshTH-Q
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)){$('gerr').classList.add('on');$('gem').focus();return}
   $('gerr').classList.remove('on');
   store.set('bh-email',em);
-  if(SHEET_URL){try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({email:em,source:location.hostname||'local'})}).catch(()=>{})}catch(err){}}
+  post(em);
   $('gmail').textContent=em;g.classList.add('sent');tick();
  });
 })();
