@@ -968,6 +968,9 @@ const SOCIAL={instagram:'',tiktok:'',facebook:''};
 
 /* ---------- LAUNCH GATE ---------- */
 const LAUNCH=new Date(window.LAUNCH_AT);   // la date se règle en haut du fichier (LAUNCH_AT)
+/* Firebase (en ligne en direct) : collez ici l'adresse de votre Realtime Database */
+const LIVE_DB='https://badhabit-c7c0f-default-rtdb.europe-west1.firebasedatabase.app';
+const LIVE_JS='dash/live.min.js';
 const SHEET_URL='https://script.google.com/macros/s/AKfycbzMs93Ufg5hPFE30xshTH-Qra_N3uMtxit-5tqktzQvck81DyPsGUwNoCSnxbZIb9kOTg/exec';   // coller ici l'URL de l'application Web Google Apps Script
 (function(){
  const g=$('gate'),pad=n=>String(n).padStart(2,'0');
@@ -1018,11 +1021,23 @@ const SHEET_URL='https://script.google.com/macros/s/AKfycbzMs93Ufg5hPFE30xshTH-Q
  let last='';
  const hit=()=>{const p=page();if(p===last||p==='apercu')return;last=p;const[sid,isNew]=session();
   send({type:'hit',vid,sid,ns:isNew,nv:fresh?1:0,page:p,ref:isNew?ref:'',device});fresh=false};
- const ping=()=>{if(document.visibilityState==='visible'){session();send({type:'ping',vid,page:page()})}};
  hit();addEventListener('hashchange',hit);
- setInterval(ping,20e3);
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')ping();else send({type:'bye',vid})});
- addEventListener('pagehide',()=>send({type:'bye',vid}));
+ /* en ligne : instantané avec Firebase (si LIVE_DB est réglé), sinon signal toutes les 20 s */
+ if(LIVE_DB){
+  const tab=vid+'-'+Math.random().toString(36).slice(2,6);
+  const src=(store.get('bh-src','')||(()=>{const r=ref?(/insta/i.test(ref)?'Instagram':/facebook|fb/i.test(ref)?'Facebook':/tiktok/i.test(ref)?'TikTok':/google/i.test(ref)?'Google':/snap/i.test(ref)?'Snapchat':/whatsapp/i.test(ref)?'WhatsApp':ref):'Direct';store.set('bh-src',r);return r})());
+  const go=()=>{try{const L=window.BHLive.presence(LIVE_DB,tab,{p:page(),s:src.slice(0,30),d:device});
+    addEventListener('hashchange',()=>L.page(page()));
+    document.addEventListener('visibilitychange',()=>document.visibilityState==='visible'?L.back():L.leave());
+    addEventListener('pagehide',()=>L.leave());addEventListener('pageshow',e=>{if(e.persisted)L.back()});
+  }catch(e){}};
+  if(window.BHLive)go();else{const sc=document.createElement('script');sc.src=LIVE_JS;sc.async=true;sc.onload=go;document.head.appendChild(sc)}
+ }else{
+  const ping=()=>{if(document.visibilityState==='visible'){session();send({type:'ping',vid,page:page()})}};
+  setInterval(ping,20e3);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')ping();else send({type:'bye',vid})});
+  addEventListener('pagehide',()=>send({type:'bye',vid}));
+ }
 })();
 
 }
