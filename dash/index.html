@@ -48,7 +48,7 @@ a{color:inherit}
 .top .in{max-width:1440px;margin:0 auto;padding:calc(12px + var(--st)) 18px 12px;display:flex;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
 .brand img{width:36px;height:36px;border:1px solid var(--line);background:#fff;object-fit:contain;padding:2px;flex:none}
-.brand b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.brand b{display:block;white-space:nowrap;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
 .brand span{display:block;font-size:12px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
 .pill.off{color:var(--t2)}
@@ -88,7 +88,7 @@ main{max-width:1440px;margin:0 auto;padding:0 14px calc(96px + var(--sb))}
 @keyframes bump{0%{transform:translateY(6px);opacity:.4}100%{transform:none;opacity:1}}
 .hero p{color:var(--t2);font-size:14px}
 .split{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:18px;padding-top:14px;gap:8px}
-.split div b{display:block;font-size:22px;font-weight:500;letter-spacing:-.02em}
+.split div{min-width:0}.split div b{display:block;font-size:22px;font-weight:500;letter-spacing:-.02em}
 .split div span{font-size:11.5px;color:var(--t2)}
 .who{list-style:none}
 .who li{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line2);animation:inl .35s ease-out}
@@ -116,12 +116,13 @@ main{max-width:1440px;margin:0 auto;padding:0 14px calc(96px + var(--sb))}
 
 /* ---------- stats ---------- */
 .seg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);margin-top:14px;background:var(--card)}
-.seg button{padding:11px 2px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-left:1px solid var(--ink)}
+.seg button{padding:11px 2px;font-size:12.5px;font-weight:600;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;border-left:1px solid var(--ink)}
 .seg button:first-child{border-left:0}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px;box-shadow:var(--shadow)}
-.kpi{background:var(--card);padding:16px}
-.kpi .v{font-size:30px;font-weight:500;letter-spacing:-.035em;margin-top:6px;line-height:1.05}
+.kpi{background:var(--card);padding:16px;min-width:0}
+.kpi .h{font-size:11.5px;color:var(--t3);margin-top:3px;line-height:1.35}
+.kpi .v{font-size:clamp(22px,6.4vw,30px);white-space:nowrap;font-weight:500;letter-spacing:-.035em;margin-top:6px;line-height:1.05}
 .kpi .v small{font-size:13px;font-weight:600;letter-spacing:0;margin-left:3px;color:var(--t2)}
 .kpi .d{font-size:12px;margin-top:8px;color:var(--t3);line-height:1.35}
 .kpi .d i{font-style:normal;font-weight:600;display:inline-block;margin-right:4px}
@@ -152,6 +153,7 @@ table.t td+td,table.t th+th{text-align:right}
 .rank .r{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:6px}
 .rank .r span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rank .r b{font-weight:600;white-space:nowrap}
+.rank .drop,.funnel .drop{font-size:11.5px;color:var(--t3);margin-top:5px}
 .sizes{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:120px;padding-top:16px}
 .sizes div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
 .sizes i{display:block;width:100%;max-width:34px;background:var(--bar);border-radius:4px 4px 0 0;min-height:2px}
@@ -161,11 +163,11 @@ table.t td+td,table.t th+th{text-align:right}
 
 /* ---------- orders ---------- */
 .money{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px;box-shadow:var(--shadow)}
-.money div{background:var(--card);padding:16px}
-.money b{display:block;font-size:26px;font-weight:500;letter-spacing:-.03em;margin-top:6px}
+.money div{background:var(--card);padding:16px;min-width:0}
+.money b{display:block;white-space:nowrap;font-size:clamp(20px,6vw,26px);font-weight:500;letter-spacing:-.03em;margin-top:6px}
 .money b small{font-size:13px;color:var(--t2);font-weight:600;letter-spacing:0;margin-left:2px}
 .money span{font-size:12px;color:var(--t2)}
-.tools{display:flex;gap:8px;margin-top:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .tools::-webkit-scrollbar{display:none}
 .chip{flex:none;padding:8px 12px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:600;white-space:nowrap}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -175,13 +177,13 @@ table.t td+td,table.t th+th{text-align:right}
 .orders{list-style:none;margin-top:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
 .order{border-top:1px solid var(--line)}
 .order:first-child{border-top:0}
-.order>button{width:100%;display:grid;grid-template-columns:52px 1fr auto;gap:2px 12px;align-items:center;padding:14px 16px;text-align:left}
-.order .no{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.order>button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:14px 16px;text-align:left}
+.order .no{font-size:15px;font-weight:600;letter-spacing:-.01em;min-width:44px;white-space:nowrap}
 .order .nm b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .order .nm span{display:block;font-size:12px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.order .am{text-align:right}
+.order .am{text-align:right;display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap}
 .order .am b{display:block;font-weight:600}
-.st{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;margin-top:4px;border:1px solid var(--line);color:var(--t2)}
+.st{display:inline-block;white-space:nowrap;line-height:1.2;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;margin-top:4px;border:1px solid var(--line);color:var(--t2)}
 .st.Nouvelle{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .st.Confirmée{border-color:var(--ink);color:var(--ink)}
 .st.Livrée{border-color:var(--good);color:var(--good)}
@@ -190,13 +192,13 @@ table.t td+td,table.t th+th{text-align:right}
 @keyframes fresh{0%,35%{background:color-mix(in srgb,var(--live) 14%,transparent)}100%{background:transparent}}
 .more{padding:0 16px 16px 80px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px;margin-bottom:12px}
-.kv dt{color:var(--t2)}.kv dd{font-weight:500}
+.kv dt{color:var(--t2)}.kv dd{font-weight:500;min-width:0;overflow-wrap:anywhere}
 .items{font-size:13px;background:var(--soft);padding:10px 12px;margin-bottom:12px;white-space:pre-line;line-height:1.6}
 .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-.acts a,.acts button{text-align:center;padding:10px 4px;border:1px solid var(--ink);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.acts a,.acts button{white-space:nowrap;min-width:0;overflow:hidden;text-align:center;padding:10px 4px;border:1px solid var(--ink);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
 .acts .wa{background:var(--ink);color:var(--bg)}
 .sts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
-.sts button{padding:9px 2px;font-size:11.5px;font-weight:600;border-left:1px solid var(--line)}
+.sts button{padding:9px 2px;min-width:0;white-space:nowrap;font-size:11.5px;font-weight:600;border-left:1px solid var(--line)}
 .sts button:first-child{border-left:0}
 .sts button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 
@@ -223,11 +225,27 @@ table.t td+td,table.t th+th{text-align:right}
 .close{width:100%;margin-top:14px;padding:13px;border:1px solid var(--ink);font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
 
 /* ---------- tablet ---------- */
-@media (max-width:430px){.brand span{display:none}.seg button{font-size:10.5px;letter-spacing:.03em}.more{padding-left:16px}}
+@media (max-width:430px){.brand span{display:none}.more{padding-left:16px}}
+@media (max-width:370px){.seg button{font-size:11.5px}.sts button,.acts a,.acts button{font-size:10.5px;letter-spacing:.02em}#pillTxt{display:none}.pill{padding:9px}.card{padding:15px}.big{font-size:88px}}
+.hint{font-size:12px;color:var(--t3);margin:-8px 0 14px;line-height:1.4}
+.sec{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:26px 2px -2px;display:flex;align-items:center;gap:10px}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.pick{width:100%;padding:12px 40px 12px 14px;border:1px solid var(--ink);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center/12px;font-size:14px;font-weight:600;border-radius:0;-webkit-appearance:none;appearance:none;margin-bottom:14px;color:var(--ink)}
+.best{background:var(--soft);padding:12px 14px;font-size:13px;margin-bottom:14px;line-height:1.45}
+.best b{font-weight:700}
+.vt{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.vt{table-layout:fixed}
+.vt th{font-size:10.5px;letter-spacing:-.01em;font-weight:600;color:var(--t2);text-align:center;padding:6px 2px;border-bottom:1px solid var(--line)}
+.vt th:first-child{text-align:left}
+.vt td{text-align:center;padding:0;border-bottom:1px solid var(--line2);height:36px}
+.vt th:first-child,.vt td:first-child{width:30%;text-align:left;padding-right:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+.vt td i{display:grid;place-items:center;height:30px;margin:3px 2px;font-style:normal;font-weight:600;font-size:12px}
+.wrapx{overflow-x:auto}
+.sub{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--t2);margin:18px 0 8px}
 @media (min-width:700px){
   main{padding-left:22px;padding-right:22px}
   .top .in{padding-left:22px;padding-right:22px}
-  .kpis{grid-template-columns:repeat(3,1fr)}
+  .kpis{grid-template-columns:repeat(4,1fr)}
   .two{grid-template-columns:1fr 1fr;gap:14px}
   .two>.card{margin-top:14px}
   .chart svg{height:250px}
@@ -241,6 +259,7 @@ table.t td+td,table.t th+th{text-align:right}
   .two{grid-template-columns:1fr 1fr}
   .chart svg{height:280px}
   .big{font-size:120px}
+  .kpi{padding:14px}.kpi .v{font-size:24px}
 }
 </style>
 </head>
@@ -252,7 +271,7 @@ table.t td+td,table.t th+th{text-align:right}
     <img src="apple-touch-icon.png" alt="Bad Habit">
     <h1>Tableau de bord</h1>
     <p>Entrez votre code d’accès (CODE_ACCES, en haut du script Google).</p>
-    <input id="lkey" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" aria-label="Code d’accès">
+    <input id="lkey" autocapitalize="characters" spellcheck="false" placeholder="Votre code" aria-label="Code d’accès">
     <button type="submit" id="lbtn">Entrer</button>
     <div class="err" id="lerr" role="alert"></div>
   </form>
@@ -310,23 +329,34 @@ table.t td+td,table.t th+th{text-align:right}
         <button data-p="30" aria-pressed="false">30 jours</button>
       </div>
       <div class="kpis" id="kpis"></div>
+
+      <h2 class="sec">Visites</h2>
       <div class="card">
         <div class="ch"><span class="lab" id="chTitle">Visites par heure</span><button class="link" id="tblBtn">Voir le tableau</button></div>
+        <p class="hint">Touchez une barre pour voir le détail.</p>
         <div class="chart" id="chart"><svg id="svg" role="img" aria-label="Visites"></svg><div class="tip" id="tip"></div></div>
         <div id="tbl" hidden></div>
       </div>
       <div class="two">
-        <div class="card"><div class="ch"><span class="lab">Tunnel de vente</span><small>par visite</small></div><ul class="funnel" id="funnel"></ul></div>
-        <div class="card"><div class="ch"><span class="lab">Tailles vendues</span><small id="artN"></small></div><div class="sizes" id="sizes"></div></div>
+        <div class="card"><div class="ch"><span class="lab">D’où ils viennent</span></div><p class="hint">Le site ou l’app qui a amené chaque visite.</p><ul class="rank" id="rSrc"></ul></div>
+        <div class="card"><div class="ch"><span class="lab">Appareils</span></div><p class="hint">Sur quoi ils regardent votre boutique.</p><ul class="rank" id="rDev"></ul></div>
       </div>
+
+      <h2 class="sec">Ventes</h2>
+      <div class="card"><div class="ch"><span class="lab">Du clic à la commande</span></div><p class="hint">Sur toutes les visites, combien regardent un produit, ouvrent le panier puis commandent. Les « perdus » montrent où les clients abandonnent.</p><ul class="funnel" id="funnel"></ul></div>
       <div class="two">
-        <div class="card"><div class="ch"><span class="lab">Meilleures ventes</span><small>pièces</small></div><ul class="rank" id="rSold"></ul></div>
-        <div class="card"><div class="ch"><span class="lab">Produits les plus vus</span><small>vues</small></div><ul class="rank" id="rProd"></ul></div>
+        <div class="card"><div class="ch"><span class="lab">Meilleures ventes</span><small>pièces vendues</small></div><p class="hint">Chaque couleur est comptée à part.</p><ul class="rank" id="rSold"></ul></div>
+        <div class="card"><div class="ch"><span class="lab">Tailles vendues</span><small id="artN"></small></div><p class="hint">Pour savoir quelles tailles recommander en premier.</p><div class="sizes" id="sizes"></div></div>
       </div>
-      <div class="two">
-        <div class="card"><div class="ch"><span class="lab">D’où ils viennent</span><small>visites</small></div><ul class="rank" id="rSrc"></ul></div>
-        <div class="card"><div class="ch"><span class="lab">Appareils</span><small>visites</small></div><ul class="rank" id="rDev"></ul></div>
+
+      <h2 class="sec">Produits</h2>
+      <div class="card">
+        <div class="ch"><span class="lab">Analyse d’un article</span></div>
+        <p class="hint">Choisissez un article pour voir quelle couleur et quelle taille se vendent le mieux.</p>
+        <select class="pick" id="artPick" aria-label="Choisir un article"></select>
+        <div id="artBox"></div>
       </div>
+      <div class="card"><div class="ch"><span class="lab">Produits les plus regardés</span><small>vues</small></div><p class="hint">Nombre de fois où chaque page produit a été ouverte.</p><ul class="rank" id="rProd"></ul></div>
     </section>
 
     <!-- ======== COMMANDES ======== -->
@@ -521,7 +551,7 @@ const VS={1:'vs hier à la même heure',2:'vs les 2 jours d’avant',7:'vs les 7
 function render(j){
  const first=!data;data=j;
  const t=j.total,a=j.avant,box=$('kpis');box.textContent='';
- const kpi=(label,val,unit,cur,prev,note)=>{const d=el('div','kpi');d.append(el('span','lab',label));
+ const kpi=(label,hint,val,unit,cur,prev,note)=>{const d=el('div','kpi');d.append(el('span','lab',label),el('div','h',hint));
   const v=el('div','v num',val);if(unit)v.append(el('small',null,unit));d.append(v);
   const dd=el('div','d');
   if(note)dd.textContent=note;
@@ -530,20 +560,78 @@ function render(j){
   else{const p=Math.round((cur-prev)/prev*100);dd.classList.add(p>0?'up':p<0?'down':'eq');dd.append(el('i',null,(p>0?'▲ +':p<0?'▼ ':'= ')+p+' %'),document.createTextNode(VS[j.periode]))}
   d.append(dd);box.append(d)};
  const avg=t.commandes?t.ca/t.commandes:0,avgP=a.commandes?a.ca/a.commandes:0;
- kpi('Visites',nf.format(t.visites),'',t.visites,a.visites);
- kpi('Visiteurs',nf.format(t.visiteurs),'',t.visiteurs,a.visiteurs);
- kpi('Commandes',nf.format(t.commandes),'',t.commandes,a.commandes);
- kpi('Chiffre d’affaires',nf.format(Math.round(t.ca)),'DT',t.ca,a.ca);
- kpi('Panier moyen',nf.format(Math.round(avg)),'DT',avg,avgP);
- kpi('Taux de commande',(t.conversion*100).toLocaleString('fr-FR',{maximumFractionDigits:1}),'%',0,0,t.visites?'commandes pour 100 visites':'pas encore de visites');
+ const tm=fmtTime(t.temps||0);
+ kpi('Visites','fois où le site a été ouvert',nf.format(t.visites),'',t.visites,a.visites);
+ kpi('Visiteurs','personnes différentes',nf.format(t.visiteurs),'',t.visiteurs,a.visiteurs);
+ kpi('Temps moyen','durée moyenne d’une visite',tm[0],tm[1],t.temps||0,a.temps||0);
+ kpi('Commandes','commandes reçues',nf.format(t.commandes),'',t.commandes,a.commandes);
+ kpi('Ventes','total des commandes',nf.format(Math.round(t.ca)),'DT',t.ca,a.ca);
+ kpi('Panier moyen','montant moyen par commande',nf.format(Math.round(avg)),'DT',avg,avgP);
+ kpi('Taux de commande','commandes pour 100 visites',(t.conversion*100).toLocaleString('fr-FR',{maximumFractionDigits:1}),'%',0,0,t.visites?' ':'pas encore de visites');
+ kpi('Pièces vendues','articles dans les commandes',nf.format(j.articles||0),'',0,0,' ');
  $('chTitle').textContent=j.horaire?'Visites par heure':'Visites par jour';
  drawChart(j);drawFunnel(j);drawSizes(j);
  rank('rSold',(j.ventes||[]),'Aucune vente sur cette période.');
+ drawArticle(j);
  rank('rProd',(j.produits||[]).map(([k,v])=>[pageName(k),v]),'Aucun produit vu sur cette période.');
  rank('rSrc',j.sources||[],'Aucune visite sur cette période.',true);
  rank('rDev',(j.appareils||[]).map(([k,v])=>[DEV[k]||k,v]),'Aucune visite sur cette période.',true);
  drawOrders(j,first);
 }
+function fmtTime(s){s=Math.round(s||0);if(s<60)return[String(s),'s'];const m=Math.floor(s/60),r=s%60;return m<60?[m+' min '+String(r).padStart(2,'0'),'s']:[Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'),'min']}
+
+/* ---------- analyse d'un article : couleurs × tailles ---------- */
+const CATALOG=[
+ {a:'Sweat col rond rayé Badhabit',v:[['Sweat col rond rayé Badhabit','rouge / blanc','stripe-red'],['Sweat col rond rayé Badhabit','marine / blanc','stripe-navy']]},
+ {a:'Hoodie C*ld',v:[['Hoodie C*ld bordeaux','bordeaux / rose','hoodie-bordeaux'],['Hoodie C*ld gris','gris / blanc','hoodie-gris'],['Hoodie C*ld marine','marine / jaune','hoodie-marine']]},
+ {a:'Hoodie OFFline bleu',v:[['Hoodie OFFline bleu','bleu','hoodie-offline']]}];
+const SIZES=['XS','S','M','L','XL','XXL','XXXL'];
+let artSel=ls.get('bh-dash-art',CATALOG[0].a);
+function articlesOf(j){
+ const list=CATALOG.map(c=>({a:c.a,v:c.v.map(x=>({name:x[0],color:x[1],page:x[2]}))}));
+ (j.variantes||[]).forEach(([n,c])=>{if(!list.some(x=>x.v.some(v=>v.name===n&&v.color===c))){let g=list.find(x=>x.a===n);if(!g)list.push(g={a:n,v:[]});g.v.push({name:n,color:c,page:''})}});
+ return list}
+function drawArticle(j){
+ const list=articlesOf(j),pick=$('artPick');
+ if(!list.some(x=>x.a===artSel))artSel=list[0].a;
+ pick.textContent='';list.forEach(x=>{const o=el('option',null,x.a);o.value=x.a;o.selected=x.a===artSel;pick.append(o)});
+ const art=list.find(x=>x.a===artSel),box=$('artBox');box.textContent='';
+ const V=j.variantes||[],views=j.vuesProduits||{};
+ const rows=art.v.map(v=>{const sz={};let q=0;V.forEach(([n,c,s,k])=>{if(n===v.name&&c===v.color){sz[s]=(sz[s]||0)+k;q+=k}});return{...v,sz,q,views:v.page?(views[v.page]||0):null}});
+ const tot=rows.reduce((s,r)=>s+r.q,0);
+ const sizeTot={};rows.forEach(r=>{for(const k in r.sz)sizeTot[k]=(sizeTot[k]||0)+r.sz[k]});
+ /* résumé */
+ const best=el('div','best');
+ if(!tot){best.textContent='Aucune pièce de cet article vendue sur cette période.'}
+ else{let bc=null,bs=null;rows.forEach(r=>{if(!bc||r.q>bc.q)bc=r;for(const k in r.sz)if(!bs||r.sz[k]>bs.q)bs={c:r.color,s:k,q:r.sz[k]}});
+  best.append(document.createTextNode(nf.format(tot)+(tot>1?' pièces vendues. ':' pièce vendue. ')),el('b',null,'Couleur n° 1 : '+bc.color),document.createTextNode(' ('+Math.round(bc.q/tot*100)+' %). '),
+   el('b',null,'Variante n° 1 : '+bs.c+' en '+bs.s),document.createTextNode(' ('+bs.q+(bs.q>1?' pièces).':' pièce).')))}
+ box.append(best);
+ /* par couleur */
+ box.append(el('div','sub','Par couleur'));
+ const ul=el('ul','rank');const maxQ=Math.max(1,...rows.map(r=>r.q));
+ rows.forEach(r=>{const li=el('li'),rr=el('div','r');
+  rr.append(el('span',null,r.color),el('b','num',nf.format(r.q)+(r.q>1?' vendues':' vendue')));
+  const tr=el('div','track'),i=el('i');i.style.width=(r.q?Math.max(2,r.q/maxQ*100):0)+'%';tr.append(i);li.append(rr,tr);
+  if(r.views!=null)li.append(el('div','drop',nf.format(r.views)+(r.views>1?' vues de la page':' vue de la page')+(r.views?' · '+(r.q/r.views*100).toLocaleString('fr-FR',{maximumFractionDigits:1})+' % des vues finissent en vente':'')));
+  ul.append(li)});
+ box.append(ul);
+ /* par taille */
+ box.append(el('div','sub','Par taille'));
+ const sb=el('div','sizes'),mx=Math.max(1,...SIZES.map(s=>sizeTot[s]||0));
+ SIZES.forEach(s=>{const v=sizeTot[s]||0,d=el('div');d.append(el('span','num',v||''));const i=el('i',v?'':'z');i.style.height=Math.max(2,v/mx*78)+'%';d.append(i,el('b',null,s));sb.append(d)});
+ box.append(sb);
+ /* tableau couleur × taille */
+ if(rows.length>1||tot){box.append(el('div','sub','Couleur × taille'));
+  const wrap=el('div','wrapx'),t=el('table','vt'),hr=el('tr');hr.append(el('th',null,''));SIZES.forEach(s=>hr.append(el('th',null,s)));t.append(hr);
+  const mxc=Math.max(1,...rows.flatMap(r=>SIZES.map(s=>r.sz[s]||0)));
+  rows.forEach(r=>{const tr=el('tr');tr.append(el('td',null,r.color));SIZES.forEach(s=>{const v=r.sz[s]||0,td=el('td'),i=el('i','num',v||'');
+    if(v){const k=v/mxc;i.style.background=`color-mix(in srgb,var(--bar) ${Math.round(12+k*88)}%,transparent)`;i.style.color=k>.45?'var(--bg)':'var(--ink)'}
+    td.title=r.color+' · '+s+' : '+v;td.append(i);tr.append(td)});t.append(tr)});
+  wrap.append(t);box.append(wrap)}
+}
+$('artPick').addEventListener('change',e=>{artSel=e.target.value;ls.set('bh-dash-art',artSel);if(data)drawArticle(data)});
+
 function renderToday(t){$('tVis').textContent=nf.format(t.total.visites);$('tOrd').textContent=nf.format(t.total.commandes);$('tCa').textContent=nf.format(Math.round(t.total.ca));$('todayUpd').textContent='à '+hm(Date.now())}
 
 function rank(id,rows,emptyMsg,pct){const ul=$(id);ul.textContent='';
