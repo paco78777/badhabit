@@ -377,6 +377,26 @@ details>div{padding-bottom:16px;color:#333;font-size:14px}
 .mh .th img,.mh .th svg{width:100%;height:100%;object-fit:contain}
 .mh h3{font-size:14px;text-transform:uppercase;font-family:inherit;font-weight:700;margin:0 0 4px}
 .modal .sq.blk{width:100%}
+.qv{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center;margin:0 34px 18px 0}
+.qimg{position:relative;aspect-ratio:4/5;background:#ebeaf0;display:grid;place-items:center;padding:8px}
+.qimg img,.qimg svg{width:100%;height:100%;object-fit:contain}
+.qimg .so{position:absolute;left:6px;top:6px}
+.qinfo h3{font-size:14px;text-transform:uppercase;font-weight:700;margin:0 0 6px;line-height:1.3}
+.qp{font-size:14px;margin-bottom:10px}
+.qlink{font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:var(--grey)}
+.qsw{margin-bottom:16px}
+.qsw button{display:block;width:54px;height:66px;border:1px solid transparent;background:#ebeaf0;padding:4px;position:relative;cursor:pointer}
+.qsw button.on{border-color:var(--ink)}
+.qsw button img,.qsw button svg{width:100%;height:100%;object-fit:contain}
+.qsw .so{position:absolute;top:auto;left:0;right:0;bottom:0;translate:none;font-style:normal;font-size:8px;padding:2px 0}
+.qfit{margin:-6px 0 16px;font-size:13px}
+.qfit summary{cursor:pointer;color:var(--grey);text-decoration:underline;text-underline-offset:3px;font-size:12px;list-style:none;margin-bottom:10px}
+.qfit summary::-webkit-details-marker{display:none}
+.qrow{display:flex;gap:10px;align-items:stretch}
+.qrow .step{flex:none}
+.qrow .sq.blk{flex:1;min-height:46px;white-space:nowrap;padding:0 10px}
+.qso{font-size:13px;color:var(--grey);margin:0 0 14px}
+@media(max-width:400px){.qv{grid-template-columns:92px 1fr;gap:12px}.qrow{flex-direction:column}.qrow .step{justify-content:space-between}.qrow .step button{width:56px}}
 </style>
 
 <!-- ============ DONE ============ -->
@@ -738,11 +758,31 @@ function drawProduct(p){
 let mcur=null,msize='M';
 const fitHTML=k=>`<div class="fit"><div class="row"><label for="${k}fh">Votre taille</label><output id="${k}fhv">${fitH} cm</output></div><input type="range" id="${k}fh" min="150" max="205" step="1" value="${fitH}" aria-label="Votre taille en centimètres"><div class="row"><label for="${k}fw">Votre poids</label><output id="${k}fwv">${fitW} kg</output></div><input type="range" id="${k}fw" min="40" max="130" step="1" value="${fitW}" aria-label="Votre poids en kilogrammes"><p class="res" id="${k}fres">${fitSet?`Taille conseillée : <b>${recSize(fitH,fitW)}</b>`:'Bougez les curseurs pour trouver votre taille'}</p></div>`;
 function openSize(p){
- mcur=p;msize=size;
+ mcur=p;msize=size;mquick=false;mqty=1;
  $('szm').innerHTML=`<button class="x" data-close aria-label="Fermer">✕</button><div class="mh"><div class="th">${art(p)}</div><div><h3 id="szt">${esc(p.name)}</h3><div>${p.noc?'':esc(p.cname)+' · '}${money(p.price)}</div></div></div><div class="lab">Choisissez votre taille <span id="mLab">${msize}</span></div>${fitHTML('m')}<div class="sizes" role="group" aria-label="Taille">${SIZES.map(s=>`<button class="sq" data-ms="${s}" aria-pressed="${s===msize}">${s}</button>`).join('')}</div><button class="sq blk" id="mAdd">Ajouter au panier · ${money(p.price)}</button>`;
  open('szm');
 }
 function updModal(){document.querySelectorAll('#szm [data-ms]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ms===msize));$('mLab').textContent=msize}
+/* pop-up rapide depuis la corde : couleur, taille, quantité, panier */
+let mqty=1,mquick=false;
+function openQuick(p,keep){
+ mcur=p;mquick=true;if(!keep){msize=size;mqty=1}
+ const sib=P.filter(o=>(o.grp||o.name)===(p.grp||p.name));
+ const sw=sib.length>1?`<div class="lab">Couleur <span>${esc(p.cname)}</span></div><div class="sw qsw">${sib.map(o=>`<button type="button" class="${o.id===p.id?'on':''}" data-mc="${o.id}" aria-label="${esc(o.cname)}" aria-pressed="${o.id===p.id}" title="${esc(o.cname)}">${art(o)}${o.soldout?'<i class="so">Épuisé</i>':''}</button>`).join('')}</div>`:'';
+ const so=!!p.soldout;
+ $('szm').innerHTML=`<button class="x" data-close aria-label="Fermer">✕</button>
+  <div class="qv"><div class="qimg">${art(p)}${so?'<span class="so">Épuisé</span>':''}</div>
+  <div class="qinfo"><h3 id="szt">${esc(p.name)}</h3><div class="qp">${p.noc?'':esc(p.cname)+' · '}${money(p.price)}</div><a class="qlink" href="#p-${p.id}" data-close>Voir le produit</a></div></div>
+  ${sw}
+  ${so?'<p class="qso">Cet article est épuisé pour le moment.</p>':`<div class="lab">Taille <span id="mLab">${msize}</span></div>
+  <div class="sizes" role="group" aria-label="Taille">${SIZES.map(s=>`<button class="sq" data-ms="${s}" aria-pressed="${s===msize}">${s}</button>`).join('')}</div>
+  <details class="qfit"><summary>Je ne connais pas ma taille</summary>${fitHTML('m')}</details>
+  <div class="lab">Quantité</div>
+  <div class="qrow"><div class="step"><button type="button" data-mq="-1" aria-label="Moins">−</button><output id="mQty">${mqty}</output><button type="button" data-mq="1" aria-label="Plus">+</button></div>
+  <button class="sq blk" id="mAdd">Ajouter au panier · <span id="mTot">${money(p.price*mqty)}</span></button></div>`}
+  ${so?'<button class="sq blk" disabled>Épuisé</button>':''}`;
+ if(!$('szm').classList.contains('on'))open('szm');
+}
 function updBuy(){
  document.querySelectorAll('#pBuy [data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===size));
  if($('sizeLab'))$('sizeLab').textContent=size;
@@ -872,7 +912,7 @@ function route(){
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-ms],#mAdd,[data-add],[data-f],[data-s],[data-q],[data-cq],[data-rm],[data-close],[data-open],[data-i],#addBtn,#openCart,#veil');
+ const t=e.target.closest('[data-ms],[data-mc],[data-mq],#mAdd,[data-add],[data-f],[data-s],[data-q],[data-cq],[data-rm],[data-close],[data-open],[data-i],#addBtn,#openCart,#veil');
  if(!t)return;
  if(t.dataset.add){e.preventDefault();add(t.dataset.add,'M')}
  else if(t.dataset.f){setFilter(t.dataset.f)}
@@ -883,10 +923,14 @@ document.addEventListener('click',e=>{
  else if(t.dataset.open){e.preventDefault();const d=$(t.dataset.open);d.open=true;d.scrollIntoView({block:'center'})}
  else if(t.id==='addBtn'){openSize(cur)}
  else if(t.dataset.ms){msize=t.dataset.ms;updModal()}
- else if(t.id==='mAdd'){add(mcur.id,msize,1)}
+ else if(t.dataset.mc){openQuick(byId(t.dataset.mc),true)}
+ else if(t.dataset.mq){mqty=Math.max(1,Math.min(10,mqty+ +t.dataset.mq));$('mQty').textContent=mqty;$('mTot').textContent=money(mcur.price*mqty)}
+ else if(t.id==='mAdd'){add(mcur.id,msize,mquick?mqty:1)}
  else if(t.id==='openCart'){open('drawer')}
  else if(t.id==='veil'||t.hasAttribute('data-close')){close()}
 });
+document.addEventListener('click',e=>{const h=e.target.closest('a.hang');if(!h||e.metaKey||e.ctrlKey)return;
+ const p=byId(h.getAttribute('href').replace('#p-',''));if(!p)return;e.preventDefault();openQuick(p)},true);
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 addEventListener('hashchange',route);
 
@@ -1015,9 +1059,9 @@ const SHEET_URL='https://script.google.com/macros/s/AKfycbzMs93Ufg5hPFE30xshTH-Q
  const send=d=>{const b=new URLSearchParams(d);try{if(navigator.sendBeacon&&navigator.sendBeacon(SHEET_URL,b))return}catch(e){}
   try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,body:b}).catch(()=>{})}catch(e){}};
  const page=()=>(location.hash||'#home').slice(1)||'home';
- const session=()=>{const now=Date.now(),s=store.get('bh-sess',null);
-  if(s&&now-s.t<30*60e3){s.t=now;store.set('bh-sess',s);return[s.id,0]}
-  const id=rid();store.set('bh-sess',{id,t:now});return[id,1]};
+ /* chaque ouverture du site = une visite (même si c'est la même personne) */
+ let loadSid=null;
+ const session=()=>{if(loadSid)return[loadSid,0];loadSid=rid();store.set('bh-sess',{id:loadSid,t:Date.now()});store.set('bh-time',{sid:loadSid,s:0});return[loadSid,1]};
  let last='';
  const hit=()=>{const p=page();if(p===last||p==='apercu')return;last=p;const[sid,isNew]=session();
   send({type:'hit',vid,sid,ns:isNew,nv:fresh?1:0,page:p,ref:isNew?ref:'',device});fresh=false};
