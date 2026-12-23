@@ -74,7 +74,7 @@ main{max-width:1440px;margin:0 auto;padding:0 14px calc(96px + var(--sb))}
 .sound svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
 
 /* tab bar (phone & tablet) */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:6px 6px calc(6px + var(--sb))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + var(--sb))}
 .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);position:relative}
 .tabbar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6}
 .tabbar button[aria-selected="true"]{color:var(--ink)}
@@ -225,6 +225,49 @@ table.t td+td,table.t th+th{text-align:right}
 .sw[aria-checked="true"]::after{background:var(--bg);transform:translateX(18px)}
 .close{width:100%;margin-top:14px;padding:13px;border:1px solid var(--ink);font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
 
+/* ---------- jetons ---------- */
+.tok{width:1em;height:1.06em;fill:currentColor;flex:none;display:inline-block}
+.tabbar button .tok{width:20px;height:22px}
+.sec .tok{width:14px;height:15px}
+.sec.first{margin-top:18px}
+.tkf .fl{display:block;font-size:12px;font-weight:600;color:var(--t2);margin:0 0 6px}
+.tkf .fl small{font-weight:400;color:var(--t3)}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.presets button{padding:10px 0;border:1px solid var(--line);background:var(--card);font-weight:600;font-variant-numeric:tabular-nums}
+.presets button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.in{width:100%;padding:12px 14px;border:1px solid var(--line);background:var(--card);font-size:15px;border-radius:0;-webkit-appearance:none;min-width:0}
+.in:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;margin-top:12px;align-items:end}
+.row2 .fl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.go{width:100%;margin-top:14px;padding:14px;background:var(--ink);color:var(--bg);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12.5px}
+.go:disabled{opacity:.5}
+.tkmsg{font-size:13px;margin-top:8px;min-height:18px}.tkmsg.bad{color:var(--bad)}
+.newc{margin-top:14px;border:1px solid var(--ink);padding:14px}
+.newc .lab{display:block;margin-bottom:10px;color:var(--ink)}
+.newc ul{list-style:none;margin-bottom:12px}
+.newc li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line2)}
+.newc li:first-child{border-top:0}
+.cd{font-weight:700;letter-spacing:.08em;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sm{padding:7px 10px;border:1px solid var(--ink);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;flex:none}
+.sm.blk{background:var(--ink);color:var(--bg)}
+a.sm{text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center}
+a.sm.blk{color:var(--bg)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btns .sm{padding:10px 6px;text-align:center;text-decoration:none;white-space:normal;line-height:1.25}
+.codes{list-style:none;margin-top:12px}
+.codes li{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.codes li:first-child{border-top:0}
+.codes .meta{font-size:12px;color:var(--t2);grid-column:1/-1;min-width:0;overflow-wrap:anywhere}
+.codes .bal{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.codes .bal small{color:var(--t3);font-weight:500}
+.codes .track{grid-column:1/-1}
+.codes .acts2{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.codes li.off .cd,.codes li.off .bal{color:var(--t3)}
+.codes li.off .cd{text-decoration:line-through}
+.tagst{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border:1px solid var(--line);margin-left:6px;vertical-align:2px}
+.order .jt{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--t2);margin-top:3px}
+.order .jt .tok{width:11px;height:12px}
+
 /* ---------- tablet ---------- */
 @media (max-width:430px){.brand span{display:none}.more{padding-left:16px}}
 @media (max-width:370px){.seg button{font-size:11.5px}.sts button,.acts a,.acts button{font-size:10.5px;letter-spacing:.02em}#pillTxt{display:none}.pill{padding:9px}.card{padding:15px}.big{font-size:88px}}
@@ -271,6 +314,7 @@ table.t td+td,table.t th+th{text-align:right}
   .tabbar{display:none}
   main{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr) minmax(320px,400px);gap:18px;align-items:start;padding-bottom:40px}
   .col{display:block!important}
+  .col-live{grid-column:1;grid-row:1/span 2}.col-stats{grid-column:2;grid-row:1}.col-orders{grid-column:3;grid-row:1/span 2}.col-tokens{grid-column:2;grid-row:2}
   .col-live,.col-orders{position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto;scrollbar-width:thin;padding-bottom:14px}
   .two{grid-template-columns:repeat(2,minmax(0,1fr))}
   .chart svg{height:280px}
@@ -385,11 +429,43 @@ table.t td+td,table.t th+th{text-align:right}
       <input class="search" id="q" type="search" placeholder="Rechercher un nom, un numéro, une ville…" aria-label="Rechercher une commande">
       <ul class="orders" id="orders"></ul>
     </section>
+
+    <!-- ======== JETONS ======== -->
+    <section class="col col-tokens" id="tab-tokens" aria-label="Jetons">
+      <h2 class="sec first"><svg class="tok" viewBox="10 10 682 725" aria-hidden="true"><path fill-rule="evenodd" d="M196 734L13 734L11 733L10 732L10 547L10 363L11 362L13 362L198 547L383 732L382 734C381 734 380 735 380 735C380 735 297 734 196 734ZM427 611L308 492L308 490C309 488 450 347 452 347C453 347 506 400 571 465L689 582L689 586C689 593 680 619 674 632C656 669 625 700 589 717C578 722 554 730 549 730L546 730L427 611ZM129 313C74 258 24 208 19 203L10 193L10 103L10 12L11 11L12 10L64 10L116 10L245 139C316 210 374 268 374 269C374 271 232 413 230 413C230 413 184 368 129 313ZM448 177C355 83 285 13 285 12L285 10L411 10L536 11L544 12C555 15 579 22 588 27C600 32 613 41 625 50C659 78 681 115 690 162C693 176 692 214 688 230C686 238 679 259 676 267C667 287 644 317 628 329C625 332 621 335 619 337C616 338 614 340 613 340C612 340 538 266 448 177Z"/></svg> Jetons Bad Habit</h2>
+      <div class="money">
+        <div><span class="lab">En circulation</span><b class="num" id="tkLive">–</b><span>jetons encore utilisables</span></div>
+        <div><span class="lab">Déjà utilisés</span><b class="num" id="tkUsed">–</b><span>jetons dépensés en commandes</span></div>
+      </div>
+      <div class="card">
+        <div class="ch"><span class="lab">Créer des codes</span><small>1 jeton = 1 DT</small></div>
+        <p class="hint">Chaque code donne des jetons au client. Il l’entre sur le site et ses jetons sont retirés du prix de sa commande. S’il ne les utilise pas tous, le reste reste sur son code.</p>
+        <form id="tkForm" class="tkf" autocomplete="off">
+          <label class="fl">Jetons par code</label>
+          <div class="presets" id="tkPre"><button type="button" data-v="10">10</button><button type="button" data-v="20">20</button><button type="button" data-v="50">50</button><button type="button" data-v="100">100</button></div>
+          <input class="in" id="tkAmt" type="number" inputmode="numeric" min="1" max="100000" value="20" aria-label="Jetons par code">
+          <div class="row2">
+            <div><label class="fl" for="tkN">Nombre</label><input class="in" id="tkN" type="number" inputmode="numeric" min="1" max="50" value="1"></div>
+            <div><label class="fl" for="tkNote">Pour qui ? <small>(facultatif)</small></label><input class="in" id="tkNote" maxlength="80" placeholder="ex. Concours Instagram"></div>
+          </div>
+          <button class="go" id="tkGo" type="submit">Créer le code</button>
+          <p class="tkmsg" id="tkMsg" role="status"></p>
+        </form>
+        <div id="tkNew"></div>
+      </div>
+      <div class="card">
+        <div class="ch"><span class="lab">Tous les codes</span><small id="tkCount"></small></div>
+        <div class="tools" id="tkFilters" role="group" aria-label="Filtrer les codes"></div>
+        <input class="search" id="tkQ" type="search" placeholder="Rechercher un code ou une note…" aria-label="Rechercher un code">
+        <ul class="codes" id="tkList"></ul>
+      </div>
+    </section>
   </main>
 
   <nav class="tabbar" role="tablist">
     <button role="tab" data-t="live" aria-selected="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>Direct</button>
     <button role="tab" data-t="orders" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Commandes<span class="badge" id="badge" hidden></span></button>
+    <button role="tab" data-t="tokens" aria-selected="false"><svg class="tok" viewBox="10 10 682 725" aria-hidden="true"><path fill-rule="evenodd" d="M196 734L13 734L11 733L10 732L10 547L10 363L11 362L13 362L198 547L383 732L382 734C381 734 380 735 380 735C380 735 297 734 196 734ZM427 611L308 492L308 490C309 488 450 347 452 347C453 347 506 400 571 465L689 582L689 586C689 593 680 619 674 632C656 669 625 700 589 717C578 722 554 730 549 730L546 730L427 611ZM129 313C74 258 24 208 19 203L10 193L10 103L10 12L11 11L12 10L64 10L116 10L245 139C316 210 374 268 374 269C374 271 232 413 230 413C230 413 184 368 129 313ZM448 177C355 83 285 13 285 12L285 10L411 10L536 11L544 12C555 15 579 22 588 27C600 32 613 41 625 50C659 78 681 115 690 162C693 176 692 214 688 230C686 238 679 259 676 267C667 287 644 317 628 329C625 332 621 335 619 337C616 338 614 340 613 340C612 340 538 266 448 177Z"/></svg>Jetons</button>
     <button role="tab" data-t="stats" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>Statistiques</button>
   </nav>
 </div>
@@ -467,7 +543,7 @@ $('lform').addEventListener('submit',async e=>{e.preventDefault();unlock();
 /* =====================  ONGLETS (téléphone)  ===================== */
 let tab=ls.get('bh-dash-tab','live');
 function setTab(t){tab=t;ls.set('bh-dash-tab',t);document.querySelectorAll('.tabbar button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));
- document.querySelectorAll('.col').forEach(c=>c.classList.toggle('on',c.id==='tab-'+t));scrollTo(0,0);if(t==='stats'&&data)drawChart(data)}
+ document.querySelectorAll('.col').forEach(c=>c.classList.toggle('on',c.id==='tab-'+t));scrollTo(0,0);if(t==='stats'&&data)drawChart(data);if(t==='tokens')loadCodes()}
 document.querySelectorAll('.tabbar button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.t)));
 
 /* =====================  CHARGEMENT  ===================== */
@@ -488,7 +564,7 @@ function start(j){
  if(j){render(j);if(per===1){todayData=j;j._at=Date.now();renderToday(j)}}
  load();clearInterval(timer);timer=setInterval(()=>{if(document.visibilityState==='visible')load()},EVERY);
  clearInterval(tickTimer);tickTimer=setInterval(tick,1000);
- startLive();loadSound();renderFeed();
+ startLive();loadSound();renderFeed();loadCodes();
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&KEY){load();if(!liveOn)quick()}});
 $('refresh').addEventListener('click',load);
@@ -742,9 +818,10 @@ function drawOrders(j,quiet){
   const li=el('li','order'+(fresh.includes(+o.no)?' fresh':'')),b=el('button');b.setAttribute('aria-expanded',String(openNo===o.no));
   const nm=el('span','nm');nm.append(el('b',null,o.nom||'—'),el('span',null,(o.ville||'')+' · '+ago(o.date)));
   const am=el('span','am');am.append(el('b','num',money(o.total)),el('span','st '+o.statut,o.statut));
+  if(o.jetons){const jt=el('span','jt');jt.innerHTML=TOKSVG;jt.append(document.createTextNode('+'+o.jetons+' jetons'));am.append(jt)}
   b.append(el('span','no num','n° '+o.no),nm,am);b.addEventListener('click',()=>{openNo=openNo===o.no?null:o.no;drawOrders(data,true)});li.append(b);
   if(openNo===o.no){const m=el('div','more'),kv=el('dl','kv');
-   [['Téléphone',o.tel],['Adresse',[o.adresse,o.ville].filter(Boolean).join(', ')],['Reçue',new Date(o.date).toLocaleString('fr-FR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})]]
+   [['Téléphone',o.tel],['Adresse',[o.adresse,o.ville].filter(Boolean).join(', ')],...(o.jetons?[['À encaisser',money(o.total)],['Jetons',o.jetons+' (code '+o.codes+')']]:[]),['Reçue',new Date(o.date).toLocaleString('fr-FR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})]]
     .forEach(([k,v])=>kv.append(el('dt',null,k),el('dd',null,v)));
    m.append(kv,el('div','items',o.articles));
    const acts=el('div','acts'),call=el('a',null,'Appeler');call.href='tel:+'+waNum(o.tel);
@@ -758,6 +835,58 @@ function drawOrders(j,quiet){
    m.append(sb);li.append(m)}
   ul.append(li)});
 }
+
+/* =====================  JETONS  ===================== */
+const TOKSVG='<svg class="tok" viewBox="10 10 682 725" aria-hidden="true"><path fill-rule="evenodd" d="M196 734L13 734L11 733L10 732L10 547L10 363L11 362L13 362L198 547L383 732L382 734C381 734 380 735 380 735C380 735 297 734 196 734ZM427 611L308 492L308 490C309 488 450 347 452 347C453 347 506 400 571 465L689 582L689 586C689 593 680 619 674 632C656 669 625 700 589 717C578 722 554 730 549 730L546 730L427 611ZM129 313C74 258 24 208 19 203L10 193L10 103L10 12L11 11L12 10L64 10L116 10L245 139C316 210 374 268 374 269C374 271 232 413 230 413C230 413 184 368 129 313ZM448 177C355 83 285 13 285 12L285 10L411 10L536 11L544 12C555 15 579 22 588 27C600 32 613 41 625 50C659 78 681 115 690 162C693 176 692 214 688 230C686 238 679 259 676 267C667 287 644 317 628 329C625 332 621 335 619 337C616 338 614 340 613 340C612 340 538 266 448 177Z"/></svg>';
+let CODES=null,tkFilter='Actifs',tkQuery='';
+async function loadCodes(){try{const j=await api({action:'codes'});if(j.ok){CODES=j;drawCodes()}}catch(e){}}
+function drawCodes(){
+ if(!CODES)return;
+ $('tkLive').textContent=nf.format(CODES.enCirculation);$('tkUsed').textContent=nf.format(CODES.utilises);
+ const L=CODES.codes,box=$('tkFilters');box.textContent='';
+ const F=[['Actifs',c=>c.statut==='Actif'&&c.solde>0],['Épuisés',c=>c.statut==='Actif'&&c.solde<=0],['Désactivés',c=>c.statut!=='Actif'],['Tous',()=>true]];
+ F.forEach(([k,f])=>{const n=L.filter(f).length,b=el('button','chip',k);if(n)b.append(el('i','num',n));b.setAttribute('aria-pressed',String(tkFilter===k));
+  b.addEventListener('click',()=>{tkFilter=k;drawCodes()});box.append(b)});
+ const fn=F.find(x=>x[0]===tkFilter)[1];
+ const list=L.filter(fn).filter(c=>!tkQuery||(c.code+' '+c.note+' '+c.commandes).toLowerCase().includes(tkQuery));
+ $('tkCount').textContent=L.length?L.length+(L.length>1?' codes':' code'):'';
+ const ul=$('tkList');ul.textContent='';
+ if(!list.length){ul.append(el('li','empty',L.length?'Aucun code ici.':'Aucun code pour le moment. Créez-en un ci-dessus.'));return}
+ list.forEach(c=>{const li=el('li',c.statut!=='Actif'?'off':'');
+  const cd=el('span','cd',c.code);if(c.statut!=='Actif')cd.append(el('span','tagst','désactivé'));else if(c.solde<=0)cd.append(el('span','tagst','épuisé'));
+  const bal=el('span','bal num');bal.append(document.createTextNode(nf.format(c.solde)),el('small',null,' / '+nf.format(c.jetons)));
+  const tr=el('div','track'),i=el('i');i.style.width=(c.jetons?Math.max(c.solde?2:0,c.solde/c.jetons*100):0)+'%';tr.append(i);
+  const meta=el('div','meta',[c.note,c.cree?'créé le '+new Date(c.cree).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'',c.commandes?'utilisé : '+c.commandes:''].filter(Boolean).join(' · '));
+  const acts=el('div','acts2');
+  const cp=el('button','sm','Copier');cp.addEventListener('click',()=>copy(c.code,'Code copié'));
+  const wa=el('a','sm','WhatsApp');wa.href='https://wa.me/?text='+encodeURIComponent(shareMsg([c.code],c.solde||c.jetons));wa.target='_blank';wa.rel='noopener';
+  const tg=el('button','sm',c.statut==='Actif'?'Désactiver':'Réactiver');
+  tg.addEventListener('click',async()=>{const ns=c.statut==='Actif'?'Désactivé':'Actif';tg.disabled=true;
+   try{const r=await api({action:'statutCode',code:c.code,statut:ns});if(!r.ok)throw 0;c.statut=ns;toast(c.code+(ns==='Actif'?' réactivé':' désactivé'));loadCodes()}catch(e){toast('Impossible. Réessayez.')}finally{tg.disabled=false}});
+  acts.append(cp,wa,tg);
+  li.append(cd,bal,tr,meta,acts);ul.append(li)});
+}
+const shareMsg=(codes,n)=>`Voici ${codes.length>1?'vos codes':'votre code'} Bad Habit (${n} jeton${n>1?'s':''} = ${n} DT de réduction${codes.length>1?' chacun':''}) :\n${codes.join('\n')}\nEntrez-le sur ${location.origin}/badhabit/ (« Utiliser un code cadeau ») et les jetons seront retirés du prix de votre commande.`;
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Copié')}catch(e){toast('Copie impossible')}}
+$('tkPre').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;$('tkAmt').value=b.dataset.v;markPre()});
+function markPre(){document.querySelectorAll('#tkPre button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String($('tkAmt').value))))}
+$('tkAmt').addEventListener('input',markPre);markPre();
+$('tkN').addEventListener('input',()=>{const n=+$('tkN').value||1;$('tkGo').textContent=n>1?'Créer '+n+' codes':'Créer le code'});
+$('tkQ').addEventListener('input',e=>{tkQuery=e.target.value.trim().toLowerCase();drawCodes()});
+$('tkForm').addEventListener('submit',async e=>{e.preventDefault();
+ const amt=Math.round(+$('tkAmt').value),n=Math.round(+$('tkN').value||1),msg=$('tkMsg');
+ if(!(amt>=1)){msg.className='tkmsg bad';msg.textContent='Entrez un nombre de jetons (au moins 1).';return}
+ if(!(n>=1&&n<=50)){msg.className='tkmsg bad';msg.textContent='Entre 1 et 50 codes à la fois.';return}
+ $('tkGo').disabled=true;msg.className='tkmsg';msg.textContent='Création…';
+ try{const j=await api({action:'creerCodes',jetons:amt,n,note:$('tkNote').value.trim()});
+  if(!j.ok)throw j.error;msg.textContent='';
+  const box=$('tkNew');box.textContent='';const c=el('div','newc');c.append(el('span','lab',(j.codes.length>1?j.codes.length+' codes créés':'Code créé')+' · '+j.jetons+' jetons'+(j.codes.length>1?' chacun':'')));
+  const ul=el('ul');j.codes.forEach(k=>{const li=el('li');const b=el('button','sm','Copier');b.addEventListener('click',()=>copy(k,'Code copié'));li.append(el('span','cd',k),b);ul.append(li)});c.append(ul);
+  const bt=el('div','btns');const all=el('button','sm','Tout copier');all.addEventListener('click',()=>copy(j.codes.join('\n'),'Codes copiés'));
+  const wa=el('a','sm blk','Envoyer sur WhatsApp');wa.href='https://wa.me/?text='+encodeURIComponent(shareMsg(j.codes,j.jetons));wa.target='_blank';wa.rel='noopener';
+  bt.append(all,wa);c.append(bt);box.append(c);$('tkNote').value='';loadCodes();
+ }catch(err){msg.className='tkmsg bad';msg.textContent='Création impossible'+(err&&err!==true?' ('+err+')':'')+'. Vérifiez que le script est publié.'}
+ finally{$('tkGo').disabled=false}});
 
 /* =====================  TOAST & RÉGLAGES  ===================== */
 let tt=0;function toast(m){$('toastT').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),4200)}
