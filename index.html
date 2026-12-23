@@ -1064,13 +1064,13 @@ const SHEET_URL='https://script.google.com/macros/s/AKfycbzMs93Ufg5hPFE30xshTH-Q
  const session=()=>{if(loadSid)return[loadSid,0];loadSid=rid();store.set('bh-sess',{id:loadSid,t:Date.now()});store.set('bh-time',{sid:loadSid,s:0});return[loadSid,1]};
  let last='';
  const hit=()=>{const p=page();if(p===last||p==='apercu')return;last=p;const[sid,isNew]=session();
-  send({type:'hit',vid,sid,ns:isNew,nv:fresh?1:0,page:p,ref:isNew?ref:'',device});fresh=false};
+  send({type:'hit',vid,sx:sid,ns:isNew,nv:fresh?1:0,page:p,ref:isNew?ref:'',device});fresh=false};
  hit();addEventListener('hashchange',hit);
  /* temps passé sur le site (seulement quand la page est visible) */
  let shown=document.visibilityState==='visible'?Date.now():0;
  const flushTime=()=>{if(!shown)return;const ss=store.get('bh-sess',null);if(!ss)return;
   const t=store.get('bh-time',{sid:'',s:0}),acc=(t.sid===ss.id?t.s:0)+(Date.now()-shown)/1000;shown=0;
-  store.set('bh-time',{sid:ss.id,s:acc});if(acc>=1)send({type:'temps',sid:ss.id,s:Math.round(acc)})};
+  store.set('bh-time',{sid:ss.id,s:acc});if(acc>=1)send({type:'temps',sx:ss.id,s:Math.round(acc)})};
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')shown=Date.now();else flushTime()});
  addEventListener('pagehide',flushTime);
  /* en ligne : instantané avec Firebase (si LIVE_DB est réglé), sinon signal toutes les 20 s */
