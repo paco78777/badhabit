@@ -494,7 +494,7 @@ const QUICK=2000;            // sans Firebase : personnes en ligne + nouvelles c
 
 const NAMES={home:'Accueil',checkout:'Panier',done:'Commande passée',gate:'Compte à rebours',
  'stripe-red':'Sweat rayé rouge','stripe-navy':'Sweat rayé marine','hoodie-bordeaux':'Hoodie C*ld bordeaux',
- 'hoodie-offline':'Hoodie OFFline bleu','hoodie-gris':'Hoodie C*ld gris','hoodie-marine':'Hoodie C*ld marine'};
+ 'hoodie-offline':'Hoodie OFFline bleu','hoodie-gris':'Hoodie C*ld gris','hoodie-marine':'Hoodie C*ld marine','hoodie-caztovalli':'Hoodie zippé CazTovalli noir'};
 const pageName=p=>{p=String(p||'home');if(p.startsWith('p-'))p=p.slice(2);return NAMES[p]||p.replace(/-/g,' ')};
 const DEV={mobile:'Téléphone',ordinateur:'Ordinateur',tablette:'Tablette'};
 const ICON={mobile:'<svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>',
@@ -673,11 +673,12 @@ function render(j){
 function fmtTime(s){s=Math.round(s||0);if(s<60)return[String(s),'s'];const m=Math.floor(s/60),r=s%60;return m<60?[m+' min '+String(r).padStart(2,'0'),'s']:[Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'),'min']}
 
 /* ---------- analyse d'un article : couleurs × tailles ---------- */
-const IMG={'stripe-red':'red-front.webp','stripe-navy':'navy-front.webp','hoodie-bordeaux':'h-bord-front.webp','hoodie-gris':'h-gris-front.webp','hoodie-marine':'h-navy-front.webp','hoodie-offline':'h-off-front.webp'};
+const IMG={'stripe-red':'red-front.webp','stripe-navy':'navy-front.webp','hoodie-bordeaux':'h-bord-front.webp','hoodie-gris':'h-gris-front.webp','hoodie-marine':'h-navy-front.webp','hoodie-offline':'h-off-front.webp','hoodie-caztovalli':'h-zip-front.webp'};
 const pic=page=>IMG[page]?'../photos/'+IMG[page]:'';
 const CATALOG=[
  {a:'Sweat col rond rayé Badhabit',short:'Sweat rayé',v:[['Sweat col rond rayé Badhabit','rouge / blanc','stripe-red'],['Sweat col rond rayé Badhabit','marine / blanc','stripe-navy']]},
  {a:'Hoodie C*ld',short:'Hoodie C*ld',v:[['Hoodie C*ld bordeaux','bordeaux / rose','hoodie-bordeaux'],['Hoodie C*ld gris','gris / blanc','hoodie-gris'],['Hoodie C*ld marine','marine / jaune','hoodie-marine']]},
+ {a:'Hoodie zippé CazTovalli noir',short:'Zip CazTovalli',v:[['Hoodie zippé CazTovalli noir','noir','hoodie-caztovalli']]},
  {a:'Hoodie OFFline bleu',short:'Hoodie OFFline',v:[['Hoodie OFFline bleu','bleu','hoodie-offline']]}];
 const pageOfSale=label=>{for(const c of CATALOG)for(const v of c.v)if(label===v[0]+' · '+v[1])return v[2];return ''};
 const thumb=src=>{const f=el('span','thumb');if(src){const i=el('img');i.src=src;i.alt='';i.loading='lazy';i.onerror=()=>i.remove();f.append(i)}return f};
